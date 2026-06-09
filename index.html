@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Blue Door Cafe | Khan Market, New Delhi</title>
+  <meta name="description" content="The Blue Door Cafe — Upscale European, Italian & Fast Food eatery in Khan Market, New Delhi. Book a table, explore our menu, and step through the iconic blue doors." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-content">
+      <div class="loader-icon">
+        <svg viewBox="0 0 120 160" class="door-svg">
+          <rect x="5" y="5" width="50" height="150" rx="3" class="door-left-svg" />
+          <rect x="65" y="5" width="50" height="150" rx="3" class="door-right-svg" />
+          <circle cx="52" cy="80" r="3" fill="#c5a880" />
+          <circle cx="68" cy="80" r="3" fill="#c5a880" />
+        </svg>
+      </div>
+      <h2 class="loader-title">The Blue Door Cafe</h2>
+      <div class="loader-bar-track">
+        <div class="loader-bar-fill" id="loader-bar"></div>
+      </div>
+      <p class="loader-text">Preparing your experience...</p>
+    </div>
+  </div>
+
+  <!-- 3D Canvas -->
+  <div id="canvas-container"></div>
+
+  <!-- Main UI Overlay (hidden initially) -->
+  <div id="ui-overlay" class="hidden">
+
+    <!-- Navbar -->
+    <nav id="navbar">
+      <div class="nav-brand">
+        <span class="nav-icon"><i class="fas fa-door-open"></i></span>
+        <span class="nav-name">The Blue Door</span>
+      </div>
+      <div class="nav-links" id="nav-links">
+        <a href="#" data-section="hero" class="nav-link active">Home</a>
+        <a href="#" data-section="menu" class="nav-link">Menu</a>
+        <a href="#" data-section="reserve" class="nav-link">Reserve</a>
+        <a href="#" data-section="reviews" class="nav-link">Reviews</a>
+        <a href="#" data-section="contact" class="nav-link">Contact</a>
+      </div>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#" data-section="hero" class="mobile-link">Home</a>
+      <a href="#" data-section="menu" class="mobile-link">Menu</a>
+      <a href="#" data-section="reserve" class="mobile-link">Reserve</a>
+      <a href="#" data-section="reviews" class="mobile-link">Reviews</a>
+      <a href="#" data-section="contact" class="mobile-link">Contact</a>
+    </div>
+
+    <!-- Scroll container for all sections -->
+    <div id="scroll-container">
+
+      <!-- Hero Section -->
+      <section id="hero" class="section active-section">
+        <div class="hero-content">
+          <p class="hero-subtitle-top">Welcome to</p>
+          <h1 class="hero-title">The Blue Door<br/><span class="hero-title-accent">Cafe</span></h1>
+          <p class="hero-tagline">Upscale eatery with modern decor offering classic European fare, including breakfast dishes.</p>
+          <div class="hero-badges">
+            <span class="badge"><i class="fas fa-star"></i> 4.2 (1.3K)</span>
+            <span class="badge"><i class="fas fa-utensils"></i> European · Italian</span>
+            <span class="badge"><i class="fas fa-clock"></i> Open Now</span>
+          </div>
+          <div class="hero-cta-row">
+            <button class="btn-primary" data-section="reserve"><i class="fas fa-calendar-check"></i> Reserve a Table</button>
+            <button class="btn-secondary" data-section="menu"><i class="fas fa-book-open"></i> View Menu</button>
+          </div>
+          <div class="hero-offers-banner">
+            <i class="fas fa-tags"></i>
+            <span id="rotating-offer">Flat 10% off on total bill</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Menu Section -->
+      <section id="menu" class="section">
+        <div class="section-inner">
+          <h2 class="section-title">Our Menu</h2>
+          <p class="section-subtitle">Handcrafted dishes from the finest European kitchens</p>
+          <div class="menu-tabs" id="menu-tabs"></div>
+          <div class="menu-grid" id="menu-grid"></div>
+        </div>
+      </section>
+
+      <!-- Reservation Section -->
+      <section id="reserve" class="section">
+        <div class="section-inner">
+          <h2 class="section-title">Reserve a Table</h2>
+          <p class="section-subtitle">Join us for an unforgettable dining experience</p>
+          <form class="reserve-form" id="reserve-form">
+            <div class="form-group">
+              <label for="res-name"><i class="fas fa-user"></i> Name</label>
+              <input type="text" id="res-name" placeholder="Your name" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="res-date"><i class="fas fa-calendar"></i> Date</label>
+                <input type="date" id="res-date" required />
+              </div>
+              <div class="form-group">
+                <label for="res-guests"><i class="fas fa-users"></i> Guests</label>
+                <select id="res-guests">
+                  <option>1 Guest</option>
+                  <option selected>2 Guests</option>
+                  <option>3 Guests</option>
+                  <option>4 Guests</option>
+                  <option>5 Guests</option>
+                  <option>6+ Guests</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-clock"></i> Preferred Time</label>
+              <div class="time-slots" id="time-slots"></div>
+            </div>
+            <div class="form-group">
+              <label for="res-notes"><i class="fas fa-comment"></i> Special Requests</label>
+              <textarea id="res-notes" rows="3" placeholder="Any dietary requirements or special occasions?"></textarea>
+            </div>
+            <button type="submit" class="btn-primary btn-full"><i class="fas fa-check-circle"></i> Confirm Reservation</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Reviews Section -->
+      <section id="reviews" class="section">
+        <div class="section-inner">
+          <h2 class="section-title">Guest Reviews</h2>
+          <p class="section-subtitle">What our guests are saying</p>
+          <div class="reviews-summary">
+            <div class="rating-big">
+              <span class="rating-number">4.2</span>
+              <div class="rating-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+              </div>
+              <span class="rating-count">Based on 1.3K reviews</span>
+            </div>
+          </div>
+          <div class="reviews-carousel" id="reviews-carousel"></div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="section">
+        <div class="section-inner">
+          <h2 class="section-title">Find Us</h2>
+          <p class="section-subtitle">Visit us at the heart of Khan Market</p>
+          <div class="contact-grid">
+            <div class="contact-card">
+              <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <h3>Address</h3>
+              <p>#66, Khan Market, 1st Floor<br/>Entrance Middle Lane<br/>New Delhi, Delhi 110003</p>
+            </div>
+            <div class="contact-card">
+              <div class="contact-icon"><i class="fas fa-clock"></i></div>
+              <h3>Hours</h3>
+              <p>Monday – Sunday<br/>8:00 AM – 11:30 PM<br/><span class="text-green">Open Now</span></p>
+            </div>
+            <div class="contact-card">
+              <div class="contact-icon"><i class="fas fa-phone"></i></div>
+              <h3>Contact</h3>
+              <p><a href="tel:09910005124">099100 05124</a><br/><a href="#">WhatsApp Us</a><br/><a href="#">Get Directions</a></p>
+            </div>
+            <div class="contact-card">
+              <div class="contact-icon"><i class="fas fa-tag"></i></div>
+              <h3>Price Range</h3>
+              <p>₹600 – ₹1,800 per person<br/>Reported by 214 people<br/><span class="text-gold">Premium Dining</span></p>
+            </div>
+          </div>
+          <div class="contact-features">
+            <span class="feature-chip"><i class="fas fa-leaf"></i> Vegetarian Options</span>
+            <span class="feature-chip"><i class="fas fa-wifi"></i> Wi-Fi</span>
+            <span class="feature-chip"><i class="fas fa-baby"></i> High Chairs</span>
+            <span class="feature-chip"><i class="fas fa-store"></i> Dine-in</span>
+            <span class="feature-chip"><i class="fas fa-shopping-bag"></i> Takeaway</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer id="footer">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <span class="nav-icon"><i class="fas fa-door-open"></i></span>
+            <span>The Blue Door Cafe</span>
+          </div>
+          <p class="footer-text">© 2026 The Blue Door Cafe, Khan Market. All rights reserved.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- Reservation Confirmation Modal -->
+  <div id="confirm-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-icon"><i class="fas fa-check-circle"></i></div>
+      <h3>Table Reserved!</h3>
+      <p id="confirm-details"></p>
+      <button class="btn-primary" id="modal-close">Wonderful!</button>
+    </div>
+  </div>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
